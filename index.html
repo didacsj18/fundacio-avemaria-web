@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundació Ave Maria de Sitges</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #D4A853;
+            --primary-dark: #B8923F;
+            --secondary: #2C5282;
+            --accent: #38A169;
+            --text: #1A202C;
+            --text-light: #4A5568;
+            --bg: #FFFFFF;
+            --bg-alt: #F7FAFC;
+            --bg-dark: #1A202C;
+        }
+        body { font-family: 'Open Sans', sans-serif; color: var(--text); line-height: 1.6; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+        a { text-decoration: none; color: inherit; cursor: pointer; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER */
+        header { position: fixed; top: 0; left: 0; right: 0; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; }
+        .header-top { background: var(--bg-dark); color: white; padding: 8px 0; font-size: 13px; }
+        .header-top .container { display: flex; justify-content: space-between; align-items: center; }
+        .header-top a { color: white; margin-left: 15px; }
+        .header-top a:hover { color: var(--primary); }
+        nav { padding: 15px 0; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo-icon { width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .logo-icon i { color: white; font-size: 24px; }
+        .logo-text { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; color: var(--secondary); }
+        .logo-text span { display: block; font-size: 11px; font-weight: 400; color: var(--text-light); }
+        .nav-menu { display: flex; list-style: none; gap: 25px; align-items: center; }
+        .nav-menu > li { position: relative; }
+        .nav-menu > li > a { font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.3s; padding: 10px 0; }
+        .nav-menu > li > a:hover { color: var(--primary); }
+        .dropdown { position: absolute; top: 100%; left: 0; background: white; min-width: 220px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); border-radius: 8px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s; padding: 10px 0; }
+        .nav-menu > li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown a { display: block; padding: 10px 20px; font-size: 14px; transition: all 0.3s; }
+        .dropdown a:hover { background: var(--bg-alt); color: var(--primary); padding-left: 25px; }
+
+        /* BUTTONS */
+        .btn { display: inline-block; padding: 12px 28px; border-radius: 30px; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s; cursor: pointer; border: none; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-secondary { background: var(--secondary); color: white; }
+        .btn-secondary:hover { background: #234E6F; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-white { background: white; color: var(--secondary); }
+        .btn-white:hover { background: var(--bg-alt); }
+        .btn-outline-white { background: transparent; border: 2px solid white; color: white; }
+        .btn-outline-white:hover { background: white; color: var(--secondary); }
+
+        /* PAGES */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* HERO */
+        .hero { min-height: 100vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('C:/Users/User/Downloads/funavemaria_cover.jfif'); background-size: cover; background-position: center; display: flex; align-items: center; color: white; text-align: center; padding-top: 100px; }
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero-badge { display: inline-block; background: var(--primary); padding: 8px 20px; border-radius: 30px; font-size: 14px; font-weight: 600; margin-bottom: 20px; }
+        .hero h1 { font-size: 52px; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .hero .tagline { font-size: 22px; font-style: italic; margin-bottom: 25px; color: var(--primary); }
+        .hero p { font-size: 18px; margin-bottom: 35px; }
+        .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+
+        /* IMPACT BAR */
+        .impact-bar { background: var(--secondary); color: white; padding: 30px 0; }
+        .impact-bar .container { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; }
+        .impact-item { text-align: center; }
+        .impact-item i { font-size: 32px; color: var(--primary); margin-bottom: 10px; display: block; }
+        .impact-number { font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 700; }
+        .impact-text { font-size: 14px; opacity: 0.9; }
+
+        /* SECTIONS */
+        section { padding: 80px 0; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 36px; color: var(--secondary); margin-bottom: 15px; }
+        .section-header p { font-size: 18px; color: var(--text-light); max-width: 600px; margin: 0 auto; }
+        .section-header::after { content: ''; display: block; width: 80px; height: 4px; background: var(--primary); margin: 20px auto 0; }
+        .bg-alt { background: var(--bg-alt); }
+
+        /* ABOUT */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-content h2 { font-size: 36px; color: var(--secondary); margin-bottom: 20px; }
+        .about-content h2 span { color: var(--primary); }
+        .about-content p { margin-bottom: 20px; color: var(--text-light); }
+        .about-image { width: 100%; height: 400px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; }
+        .about-image i { font-size: 120px; color: white; opacity: 0.3; }
+
+        /* VALUES */
+        .values-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 25px; }
+        .value-card { text-align: center; padding: 30px 15px; background: white; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .value-card:hover { transform: translateY(-10px); }
+        .value-icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; }
+        .value-icon i { font-size: 28px; color: white; }
+        .value-card h3 { font-size: 15px; color: var(--secondary); margin-bottom: 8px; }
+        .value-card p { font-size: 13px; color: var(--text-light); }
+
+        /* SERVICES */
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .service-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: transform 0.3s; cursor: pointer; }
+        .service-card:hover { transform: translateY(-10px); }
+        .service-image { height: 180px; background: linear-gradient(135deg, var(--secondary), var(--primary)); display: flex; align-items: center; justify-content: center; }
+        .service-image i { font-size: 50px; color: white; opacity: 0.9; }
+        .service-content { padding: 25px; }
+        .service-content h3 { font-size: 18px; color: var(--secondary); margin-bottom: 10px; }
+        .service-content p { font-size: 14px; color: var(--text-light); margin-bottom: 15px; }
+        .service-link { color: var(--primary); font-weight: 600; font-size: 14px; }
+
+        /* WHY US */
+        .why-us-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .why-item { display: flex; align-items: flex-start; gap: 15px; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .why-item:hover { transform: translateX(10px); }
+        .why-item i { font-size: 24px; color: var(--accent); flex-shrink: 0; }
+        .why-item h4 { font-size: 16px; color: var(--secondary); margin-bottom: 5px; }
+        .why-item p { font-size: 14px; color: var(--text-light); }
+
+        /* COLLABORATE */
+        .collaborate { background: linear-gradient(135deg, var(--secondary), #1a365d); color: white; }
+        .collaborate .section-header h2 { color: white; }
+        .collaborate .section-header p { color: rgba(255,255,255,0.8); }
+        .collab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 30px; }
+        .collab-card { background: rgba(255,255,255,0.1); border-radius: 15px; padding: 30px; text-align: center; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; }
+        .collab-card:hover { background: rgba(255,255,255,0.15); transform: translateY(-5px); }
+        .collab-card i { font-size: 40px; color: var(--primary); margin-bottom: 15px; }
+        .collab-card h3 { font-size: 18px; margin-bottom: 10px; }
+        .collab-card p { font-size: 14px; opacity: 0.85; margin-bottom: 15px; }
+        .fiscal-badge { background: var(--accent); padding: 20px; border-radius: 10px; text-align: center; }
+
+        /* NEWS */
+        .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .news-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: transform 0.3s; cursor: pointer; }
+        .news-card:hover { transform: translateY(-5px); }
+        .news-image { height: 180px; background: linear-gradient(45deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; }
+        .news-image i { font-size: 40px; color: white; opacity: 0.5; }
+        .news-content { padding: 25px; }
+        .news-date { font-size: 13px; color: var(--primary); font-weight: 600; margin-bottom: 10px; }
+        .news-content h3 { font-size: 17px; color: var(--secondary); margin-bottom: 10px; }
+        .news-content p { font-size: 14px; color: var(--text-light); }
+
+        /* CTA */
+        .cta-section { background: var(--primary); color: white; text-align: center; padding: 60px 0; }
+        .cta-section h2 { font-size: 32px; margin-bottom: 15px; }
+        .cta-section p { font-size: 18px; margin-bottom: 30px; opacity: 0.95; }
+        .cta-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+
+        /* FOOTER */
+        footer { background: var(--bg-dark); color: white; padding-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .footer-about p { font-size: 14px; opacity: 0.8; margin: 20px 0; }
+        .footer-social { display: flex; gap: 10px; }
+        .footer-social a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+        .footer-social a:hover { background: var(--primary); }
+        .footer-col h4 { font-size: 16px; margin-bottom: 20px; color: var(--primary); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul a { font-size: 14px; opacity: 0.8; transition: all 0.3s; }
+        .footer-col ul a:hover { opacity: 1; color: var(--primary); }
+        .footer-newsletter { background: rgba(255,255,255,0.05); padding: 30px; border-radius: 10px; margin: 40px 0; }
+        .newsletter-form { display: flex; gap: 10px; }
+        .newsletter-form input { flex: 1; padding: 12px 20px; border: none; border-radius: 30px; font-size: 14px; }
+        .footer-bottom { padding: 20px 0; text-align: center; font-size: 13px; opacity: 0.7; }
+        .footer-bottom a { color: var(--primary); }
+
+        /* FLOATING */
+        .floating-donate { position: fixed; bottom: 30px; right: 30px; z-index: 999; }
+        .floating-donate .btn { box-shadow: 0 5px 20px rgba(212, 168, 83, 0.4); }
+
+        /* INTERNAL PAGES */
+        .page-header { background: linear-gradient(135deg, var(--secondary), #1a365d); color: white; padding: 140px 0 60px; text-align: center; }
+        .page-header h1 { font-size: 42px; margin-bottom: 15px; }
+        .page-header p { font-size: 18px; opacity: 0.9; }
+        .page-content { padding: 60px 0; }
+        .page-content h2 { color: var(--secondary); margin-bottom: 20px; font-size: 28px; }
+        .page-content h3 { color: var(--secondary); margin: 30px 0 15px; font-size: 22px; }
+        .page-content p { margin-bottom: 15px; color: var(--text-light); }
+        .page-content ul { margin: 15px 0 15px 25px; color: var(--text-light); }
+        .page-content ul li { margin-bottom: 8px; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 600; margin-bottom: 30px; cursor: pointer; }
+        .back-btn:hover { color: var(--primary-dark); }
+
+        /* FORMS */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--secondary); }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 15px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px; transition: border-color 0.3s; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--primary); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .donation-amounts { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        .donation-amounts label { padding: 15px 25px; border: 2px solid var(--primary); border-radius: 30px; cursor: pointer; transition: all 0.3s; font-weight: 600; }
+        .donation-amounts input { display: none; }
+        .donation-amounts input:checked + label { background: var(--primary); color: white; }
+        .card-box { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 30px rgba(0,0,0,0.1); }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 2000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; padding: 40px; border-radius: 15px; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; position: relative; }
+        .modal-close { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: var(--text-light); }
+        .modal-close:hover { color: var(--text); }
+        .modal h2 { color: var(--secondary); margin-bottom: 20px; }
+        .success-message { background: var(--accent); color: white; padding: 20px; border-radius: 10px; text-align: center; display: none; }
+        .success-message.show { display: block; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .values-grid { grid-template-columns: repeat(3, 1fr); }
+            .footer-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .about-grid, .form-row { grid-template-columns: 1fr; }
+            .values-grid, .why-us-grid { grid-template-columns: repeat(2, 1fr); }
+            .services-grid, .collab-grid, .news-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-social { justify-content: center; }
+            .nav-menu { display: none; }
+            .newsletter-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-top">
+        <div class="container">
+            <div><i class="fas fa-phone"></i> +34 938 XXX XXX <a href="mailto:info@avemariafundacio.org"><i class="fas fa-envelope"></i> info@avemariafundacio.org</a></div>
+            <div><a href="#" style="margin:0;">CAT</a> | <a href="#">CAST</a></div>
+        </div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="logo" onclick="showPage('home')">
+                <div class="logo-icon"><i class="fas fa-hands-holding-heart"></i></div>
+                <div class="logo-text">Fundació Ave Maria<span>de Sitges</span></div>
+            </div>
+            <ul class="nav-menu">
+                <li>
+                    <a href="#">Fundació</a>
+                    <div class="dropdown">
+                        <a onclick="showPage('quisom')">Qui som</a>
+                        <a onclick="showPage('missio')">Missió i visió</a>
+                        <a onclick="showPage('valors')">Valors</a>
+                        <a onclick="showPage('qualitat')">Qualitat i compromís</a>
+                        <a onclick="showPage('premi')">Premi Fundació</a>
+                        <a onclick="showPage('art')">Fons d'art</a>
+                    </div>
+                </li>
+                <li>
+                    <a href="#">Serveis</a>
+                    <div class="dropdown">
+                        <a onclick="showPage('campus')">Campus residencial</a>
+                        <a onclick="showPage('llars')">Llars amb suport</a>
+                        <a onclick="showPage('domiciliaria')">Atenció domiciliària</a>
+                        <a onclick="showPage('laboral')">Inclusió laboral</a>
+                        <a onclick="showPage('formacio')">Formació</a>
+                        <a onclick="showPage('robotica')">Investigació i robòtica</a>
+                    </div>
+                </li>
+                <li>
+                    <a href="#">Col·labora</a>
+                    <div class="dropdown">
+                        <a onclick="showPage('donatiu')">Fes un donatiu</a>
+                        <a onclick="showPage('voluntariat')">Voluntariat</a>
+                        <a onclick="showPage('mecenatge')">Mecenatge</a>
+                        <a onclick="showPage('empreses')">Empreses i RSC</a>
+                        <a onclick="showPage('celebracions')">Celebracions solidàries</a>
+                        <a onclick="showPage('llegats')">Llegats</a>
+                    </div>
+                </li>
+                <li><a onclick="showPage('noticies')">Notícies</a></li>
+                <li><a onclick="showPage('botiga')">Botiga</a></li>
+                <li><a onclick="showPage('contacte')">Contacte</a></li>
+                <li><a class="btn btn-primary" onclick="showPage('donatiu')">Fes un donatiu</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="home" class="page active">
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">Entitat sense ànim de lucre</span>
+                <h1>Fundació Ave Maria</h1>
+                <p class="tagline">"Al servei de les persones amb diversitat funcional"</p>
+                <p>Acompanyem a les persones amb diversitat funcional perquè puguin desenvolupar una vida plena, autònoma i amb la màxima qualitat de vida possible.</p>
+                <div class="hero-buttons">
+                    <a class="btn btn-primary" onclick="showPage('donatiu')"><i class="fas fa-heart"></i> Col·labora</a>
+                    <a class="btn btn-white" onclick="showPage('quisom')">Coneix-nos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="impact-bar">
+        <div class="container">
+            <div class="impact-item"><i class="fas fa-calendar-alt"></i><div class="impact-number">1987</div><div class="impact-text">Any de fundació</div></div>
+            <div class="impact-item"><i class="fas fa-users"></i><div class="impact-number">+800</div><div class="impact-text">Persones ateses</div></div>
+            <div class="impact-item"><i class="fas fa-clock"></i><div class="impact-number">+35</div><div class="impact-text">Anys de trajectòria</div></div>
+            <div class="impact-item"><i class="fas fa-award"></i><div class="impact-number">100%</div><div class="impact-text">Compromís social</div></div>
+        </div>
+    </section>
+
+    <section class="bg-alt">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2>La persona al centre de <span>totes les decisions</span></h2>
+                    <p>La Fundació Ave Maria és una entitat sense ànim de lucre que treballa per millorar la qualitat de vida de les persones amb diversitat funcional.</p>
+                    <p>Treballem des d'un model d'atenció centrada en la persona, respectant la seva identitat, decisions i ritme.</p>
+                    <a class="btn btn-outline" onclick="showPage('quisom')">Descobreix la nostra història <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="about-image"><i class="fas fa-heart"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header"><h2>Els nostres valors</h2><p>Principis que guien totes les nostres actuacions</p></div>
+            <div class="values-grid">
+                <div class="value-card" onclick="showPage('valors')"><div class="value-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>Respecte</h3><p>A la persona i al seu projecte vital</p></div>
+                <div class="value-card" onclick="showPage('valors')"><div class="value-icon"><i class="fas fa-hands-helping"></i></div><h3>Compromís</h3><p>Amb les persones més vulnerables</p></div>
+                <div class="value-card" onclick="showPage('valors')"><div class="value-icon"><i class="fas fa-users"></i></div><h3>Inclusió</h3><p>Participació activa a la comunitat</p></div>
+                <div class="value-card" onclick="showPage('valors')"><div class="value-icon"><i class="fas fa-user-tie"></i></div><h3>Professionalitat</h3><p>Qualitat en l'atenció</p></div>
+                <div class="value-card" onclick="showPage('valors')"><div class="value-icon"><i class="fas fa-eye"></i></div><h3>Transparència</h3><p>Responsabilitat en la gestió</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-alt">
+        <div class="container">
+            <div class="section-header"><h2>Els nostres serveis</h2><p>Acompanyament integral al llarg de la vida</p></div>
+            <div class="services-grid">
+                <div class="service-card" onclick="showPage('campus')"><div class="service-image"><i class="fas fa-building"></i></div><div class="service-content"><h3>Campus Residencial</h3><p>Atenció integral i continuada 24h en un entorn segur i adaptat.</p><span class="service-link">Més informació <i class="fas fa-arrow-right"></i></span></div></div>
+                <div class="service-card" onclick="showPage('llars')"><div class="service-image"><i class="fas fa-home"></i></div><div class="service-content"><h3>Llars amb Suport</h3><p>Vivendes a la comunitat amb model de vida independent.</p><span class="service-link">Més informació <i class="fas fa-arrow-right"></i></span></div></div>
+                <div class="service-card" onclick="showPage('domiciliaria')"><div class="service-image"><i class="fas fa-house-user"></i></div><div class="service-content"><h3>Atenció Domiciliària</h3><p>Suport a la llar amb activitats de vida diària.</p><span class="service-link">Més informació <i class="fas fa-arrow-right"></i></span></div></div>
+                <div class="service-card" onclick="showPage('laboral')"><div class="service-image"><i class="fas fa-briefcase"></i></div><div class="service-content"><h3>Inclusió Laboral</h3><p>Orientació, formació i acompanyament laboral.</p><span class="service-link">Més informació <i class="fas fa-arrow-right"></i></span></div></div>
+                <div class="service-card" onclick="showPage('formacio')"><div class="service-image"><i class="fas fa-graduation-cap"></i></div><div class="service-content"><h3>Formació</h3><p>Programes per a persones, professionals i famílies.</p><span class="service-link">Més informació <i class="fas fa-arrow-right"></i></span></div></div>
+                <div class="service-card" onclick="showPage('robotica')"><div class="service-image"><i class="fas fa-robot"></i></div><div class="service-content"><h3>Investigació i Robòtica</h3><p>Innovació i tecnologia al servei de l'autonomia.</p><span class="service-link">Més informació <i class="fas fa-arrow-right"></i></span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header"><h2>Per què Fundació Ave Maria?</h2></div>
+            <div class="why-us-grid">
+                <div class="why-item"><i class="fas fa-check-circle"></i><div><h4>+35 anys de trajectòria</h4><p>Experiència consolidada en l'àmbit social</p></div></div>
+                <div class="why-item"><i class="fas fa-check-circle"></i><div><h4>Atenció centrada en la persona</h4><p>Model que respecta cada projecte vital</p></div></div>
+                <div class="why-item"><i class="fas fa-check-circle"></i><div><h4>Innovació tecnològica</h4><p>Robòtica aplicada a l'autonomia</p></div></div>
+                <div class="why-item"><i class="fas fa-check-circle"></i><div><h4>Fons d'art propi</h4><p>Art com a eina d'inclusió</p></div></div>
+                <div class="why-item"><i class="fas fa-check-circle"></i><div><h4>Equips multidisciplinars</h4><p>Professionals en formació contínua</p></div></div>
+                <div class="why-item"><i class="fas fa-check-circle"></i><div><h4>Millora contínua</h4><p>Avaluació i revisió de protocols</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collaborate">
+        <div class="container">
+            <div class="section-header"><h2>Junts sumem</h2><p>Cada aportació té un impacte real</p></div>
+            <div class="collab-grid">
+                <div class="collab-card" onclick="showPage('donatiu')"><i class="fas fa-heart"></i><h3>Donatiu</h3><p>Puntual o periòdic amb avantatges fiscals.</p><span class="btn btn-primary">Fer un donatiu</span></div>
+                <div class="collab-card" onclick="showPage('voluntariat')"><i class="fas fa-hands-helping"></i><h3>Voluntariat</h3><p>Comparteix el teu temps i experiència.</p><span class="btn btn-outline-white">Vull ser voluntari/a</span></div>
+                <div class="collab-card" onclick="showPage('mecenatge')"><i class="fas fa-hand-holding-usd"></i><h3>Mecenatge</h3><p>Aportacions continuades.</p><span class="btn btn-outline-white">Més informació</span></div>
+                <div class="collab-card" onclick="showPage('celebracions')"><i class="fas fa-gift"></i><h3>Celebracions</h3><p>Noces, aniversaris solidaris.</p><span class="btn btn-outline-white">Com funciona</span></div>
+                <div class="collab-card" onclick="showPage('llegats')"><i class="fas fa-scroll"></i><h3>Llegats</h3><p>Disposició testamentària.</p><span class="btn btn-outline-white">Més informació</span></div>
+                <div class="collab-card" onclick="showPage('botiga')"><i class="fas fa-shopping-bag"></i><h3>Botiga</h3><p>100% beneficis per a la Fundació.</p><span class="btn btn-outline-white">Visita la botiga</span></div>
+            </div>
+            <div class="fiscal-badge"><i class="fas fa-file-invoice-dollar"></i> <strong>Avantatges fiscals:</strong> Els donatius permeten deduccions fiscals. Emetem certificats.</div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header"><h2>Actualitat</h2></div>
+            <div class="news-grid">
+                <div class="news-card" onclick="showPage('noticies')"><div class="news-image"><i class="fas fa-newspaper"></i></div><div class="news-content"><span class="news-date"><i class="far fa-calendar"></i> 15 Gen 2026</span><h3>Nou projecte d'innovació social amb la UPC</h3><p>Col·laboració per desenvolupar noves eines tecnològiques...</p></div></div>
+                <div class="news-card" onclick="showPage('noticies')"><div class="news-image"><i class="fas fa-newspaper"></i></div><div class="news-content"><span class="news-date"><i class="far fa-calendar"></i> 10 Gen 2026</span><h3>Lliurament del Premi Fundació 2025</h3><p>Reconeixement a la trajectòria de l'entitat XYZ...</p></div></div>
+                <div class="news-card" onclick="showPage('noticies')"><div class="news-image"><i class="fas fa-newspaper"></i></div><div class="news-content"><span class="news-date"><i class="far fa-calendar"></i> 05 Gen 2026</span><h3>Nou programa de formació per a famílies</h3><p>Inscripcions obertes per al nou cicle formatiu...</p></div></div>
+            </div>
+            <div style="text-align:center;margin-top:40px;"><a class="btn btn-outline" onclick="showPage('noticies')">Veure totes les notícies</a></div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Vols col·laborar amb nosaltres?</h2>
+            <p>Contacta amb la Fundació Ave Maria i descobreix com pots contribuir.</p>
+            <div class="cta-buttons">
+                <a class="btn btn-secondary" onclick="showPage('contacte')">Contacta</a>
+                <a class="btn btn-white" onclick="showPage('donatiu')">Fes un donatiu</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ==================== QUI SOM ==================== -->
+<div id="quisom" class="page">
+    <div class="page-header"><h1>Qui som</h1><p>Coneix la Fundació Ave Maria de Sitges</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar a l'inici</a>
+        <div class="card-box">
+            <h2>Fundació Ave Maria</h2>
+            <p>La Fundació Ave Maria és una entitat social sense ànim de lucre dedicada a l'atenció integral, l'acompanyament i la inclusió social de persones amb diversitat funcional.</p>
+            <p>La nostra tasca es fonamenta en el respecte a la dignitat de la persona, la promoció de l'autonomia personal i la defensa d'una societat més justa, inclusiva i solidària.</p>
+            <h3>La nostra trajectòria</h3>
+            <p>Amb una trajectòria consolidada des de 1987, la Fundació desenvolupa la seva activitat des d'una mirada humana i professional, acompanyant a les persones i les seves famílies al llarg de totes les etapes vitals.</p>
+            <h3>Model d'atenció</h3>
+            <p>El model d'intervenció de la Fundació se sustenta en l'atenció centrada en la persona. Aquest enfocament situa la persona al centre de totes les decisions, garantint que els suports s'adaptin a la seva realitat individual.</p>
+            <div style="margin-top:30px;"><a class="btn btn-primary" onclick="showPage('missio')">Coneix la nostra missió <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== MISSIO ==================== -->
+<div id="missio" class="page">
+    <div class="page-header"><h1>Missió i Visió</h1><p>La nostra raó de ser</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Missió</h2>
+            <p>Acompanyar a les persones amb diversitat funcional al llarg del seu projecte vital, oferint-los els suports necessaris perquè puguin desenvolupar una vida plena, autònoma i amb la màxima qualitat de vida possible.</p>
+            <h2 style="margin-top:40px;">Visió</h2>
+            <p>Ser entitat de referència en l'àmbit social, reconeguda per la qualitat dels seus serveis i la seva capacitat d'innovació. Contribuir a una societat més inclusiva, justa i solidària.</p>
+            <h3>Objectius</h3>
+            <ul>
+                <li>Oferir atenció integral i personalitzada</li>
+                <li>Promoure l'autonomia personal i la vida independent</li>
+                <li>Fomentar la inclusió social, educativa i laboral</li>
+                <li>Acompanyar i donar suport a les famílies</li>
+                <li>Impulsar la formació contínua</li>
+                <li>Apostar per la innovació i la investigació</li>
+            </ul>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== VALORS ==================== -->
+<div id="valors" class="page">
+    <div class="page-header"><h1>Els nostres Valors</h1></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="values-grid">
+            <div class="value-card"><div class="value-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>Respecte</h3><p>A la persona i al seu projecte vital, garantint un tracte digne.</p></div>
+            <div class="value-card"><div class="value-icon"><i class="fas fa-hands-helping"></i></div><h3>Compromís Social</h3><p>Amb les persones més vulnerables de la nostra comunitat.</p></div>
+            <div class="value-card"><div class="value-icon"><i class="fas fa-users"></i></div><h3>Inclusió</h3><p>Fomentant la participació activa a la comunitat.</p></div>
+            <div class="value-card"><div class="value-icon"><i class="fas fa-user-tie"></i></div><h3>Professionalitat</h3><p>Qualitat i excel·lència en l'atenció.</p></div>
+            <div class="value-card"><div class="value-icon"><i class="fas fa-eye"></i></div><h3>Transparència</h3><p>Responsabilitat en la gestió i rendició de comptes.</p></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== QUALITAT ==================== -->
+<div id="qualitat" class="page">
+    <div class="page-header"><h1>Qualitat i Compromís</h1></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Compromís amb la qualitat</h2>
+            <p>Treballem amb un ferm compromís amb la qualitat, la millora contínua i l'excel·lència en l'atenció.</p>
+            <h3>Atenció centrada en la persona</h3>
+            <ul>
+                <li>Escoltar i respectar desitjos i preferències</li>
+                <li>Adaptar els suports a les necessitats reals</li>
+                <li>Fomentar l'autonomia i participació activa</li>
+                <li>Garantir un tracte digne i respectuós</li>
+            </ul>
+            <h3>Equips professionals</h3>
+            <p>Comptem amb equips professionals qualificats i compromesos, que treballen de manera coordinada i en formació contínua.</p>
+            <h3>Millora contínua</h3>
+            <ul>
+                <li>Avaluació periòdica dels serveis</li>
+                <li>Recollida d'opinió de persones ateses i famílies</li>
+                <li>Revisió de procediments i protocols</li>
+                <li>Incorporació de bones pràctiques i innovació</li>
+            </ul>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== PREMI ==================== -->
+<div id="premi" class="page">
+    <div class="page-header"><h1>Premi Fundació Ave Maria</h1></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Reconeixement al compromís social</h2>
+            <p>El Premi Fundació Ave Maria és una distinció que reconeix a persones, entitats o iniciatives que destaquen pel seu compromís social, humà i solidari.</p>
+            <h3>Objectius del premi</h3>
+            <ul>
+                <li>Reconèixer accions i projectes amb impacte social positiu</li>
+                <li>Visibilitzar bones pràctiques en l'àmbit social</li>
+                <li>Fomentar valors com la solidaritat i la inclusió</li>
+                <li>Sensibilitzar la societat sobre la diversitat funcional</li>
+            </ul>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== FONS D'ART ==================== -->
+<div id="art" class="page">
+    <div class="page-header"><h1>Fons d'Art</h1></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>El fons d'art de la Fundació</h2>
+            <p>La Fundació disposa d'un fons d'art propi, format a partir de donacions i col·laboracions d'artistes, col·leccionistes i entitats compromeses.</p>
+            <p>Aquest fons representa una unió entre art, cultura i compromís social, convertint-se en una eina de sensibilització.</p>
+            <h3>Objectius</h3>
+            <ul>
+                <li>Promoure l'art com a mitjà d'expressió i inclusió</li>
+                <li>Difondre la cultura i el talent artístic</li>
+                <li>Donar suport econòmicament als projectes socials</li>
+                <li>Acostar l'art a la comunitat</li>
+            </ul>
+            <div style="margin-top:30px;"><a class="btn btn-primary" onclick="showPage('contacte')">Col·laborar amb el fons d'art</a></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== CAMPUS RESIDENCIAL ==================== -->
+<div id="campus" class="page">
+    <div class="page-header"><h1>Campus Residencial</h1><p>Atenció integral i continuada 24h</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Un entorn adaptat i accessible</h2>
+            <p>El Campus Residencial és un espai dissenyat per oferir atenció integral a persones amb diversitat funcional, en un entorn segur i adaptat.</p>
+            <h3>Què oferim</h3>
+            <ul>
+                <li>Atenció integral i continuada 24h</li>
+                <li>Entorn segur, accessible i adaptat</li>
+                <li>Equip multidisciplinar: assistencial, educatiu i sanitari</li>
+                <li>Espais de convivència i socialització</li>
+            </ul>
+            <h3>Model d'atenció</h3>
+            <p>El servei es basa en l'atenció centrada en la persona, respectant els desitjos i preferències de cada resident, promovent l'autonomia i la participació activa.</p>
+            <div style="margin-top:30px;"><a class="btn btn-primary" onclick="showPage('contacte')">Sol·licitar informació</a></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== LLARS AMB SUPORT ==================== -->
+<div id="llars" class="page">
+    <div class="page-header"><h1>Llars amb Suport</h1><p>Vida independent a la comunitat</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Model de vida independent</h2>
+            <p>Les llars amb suport són recursos residencials per a persones que desitgen viure de forma més autònoma, amb acompanyament professional.</p>
+            <h3>Què oferim</h3>
+            <ul>
+                <li>Vivendes integrades a la comunitat</li>
+                <li>Acompanyament professional flexible</li>
+                <li>Desenvolupament d'habilitats personals i socials</li>
+                <li>Foment de l'autonomia i la convivència</li>
+            </ul>
+            <div style="margin-top:30px;"><a class="btn btn-primary" onclick="showPage('contacte')">Sol·licitar informació</a></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== ATENCIO DOMICILIARIA ==================== -->
+<div id="domiciliaria" class="page">
+    <div class="page-header"><h1>Atenció Domiciliària</h1><p>Suport a la teva llar</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Suport al teu propi entorn</h2>
+            <p>Servei d'atenció per oferir suport a les persones en el seu propi domicili, afavorint que puguin mantenir el seu entorn habitual.</p>
+            <h3>Què oferim</h3>
+            <ul>
+                <li>Suport en activitats de la vida diària</li>
+                <li>Acompanyament personal i social</li>
+                <li>Atenció individualitzada</li>
+                <li>Suport a famílies i persones cuidadores</li>
+            </ul>
+            <div style="margin-top:30px;"><a class="btn btn-primary" onclick="showPage('contacte')">Sol·licitar informació</a></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== INCLUSIO LABORAL ==================== -->
+<div id="laboral" class="page">
+    <div class="page-header"><h1>Inclusió Laboral</h1><p>El treball com a eina d'autonomia</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Acompanyament laboral integral</h2>
+            <p>Facilitem l'accés al món laboral entenent el treball com un element clau d'autonomia i inclusió social.</p>
+            <h3>Què oferim</h3>
+            <ul>
+                <li>Orientació i definició de l'itinerari professional</li>
+                <li>Formació per a l'ocupació</li>
+                <li>Acompanyament en la inserció</li>
+                <li>Seguiment al lloc de treball</li>
+                <li>Col·laboració directa amb empreses</li>
+            </ul>
+            <div style="margin-top:30px;"><a class="btn btn-primary" onclick="showPage('empreses')">Informació per a empreses</a> <a class="btn btn-outline" onclick="showPage('contacte')" style="margin-left:10px;">Contactar</a></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== FORMACIO ==================== -->
+<div id="formacio" class="page">
+    <div class="page-header"><h1>Formació</h1><p>Eina de transformació social</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Programes formatius</h2>
+            <p>La formació és un eix fonamental en l'acció de la Fundació, impulsant el desenvolupament personal i professional.</p>
+            <h3>A qui va dirigit</h3>
+            <ul>
+                <li>Persones amb diversitat funcional</li>
+                <li>Professionals de l'àmbit social</li>
+                <li>Famílies i persones cuidadores</li>
+                <li>Entitats i organitzacions</li>
+            </ul>
+            <h3>Metodologia</h3>
+            <p>Metodologies pràctiques, inclusives i participatives, adaptades als ritmes d'aprenentatge de cada persona.</p>
+            <div style="margin-top:30px;"><a class="btn btn-primary" onclick="showPage('contacte')">Informació sobre cursos</a></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== INVESTIGACIO I ROBOTICA ==================== -->
+<div id="robotica" class="page">
+    <div class="page-header"><h1>Investigació i Robòtica</h1><p>Innovació al servei de les persones</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Tecnologia i innovació social</h2>
+            <p>Apostem per la investigació i la innovació com a elements clau per millorar l'atenció i la qualitat de vida.</p>
+            <h3>Àrees de treball</h3>
+            <ul>
+                <li>Investigació aplicada i innovació social</li>
+                <li>Robòtica al servei de l'autonomia</li>
+                <li>Col·laboració amb universitats</li>
+                <li>Desenvolupament de solucions tecnològiques</li>
+            </ul>
+            <div style="margin-top:30px;"><a class="btn btn-primary" onclick="showPage('contacte')">Col·laborar en investigació</a></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== FES UN DONATIU ==================== -->
+<div id="donatiu" class="page">
+    <div class="page-header"><h1>Fes un Donatiu</h1><p>El teu donatiu canvia vides</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Col·labora amb nosaltres</h2>
+            <p>La teva aportació contribueix a oferir suports, serveis i oportunitats a qui més ho necessita.</p>
+
+            <h3>Selecciona l'import</h3>
+            <div class="donation-amounts">
+                <input type="radio" name="amount" id="amt10" value="10"><label for="amt10">10€</label>
+                <input type="radio" name="amount" id="amt25" value="25" checked><label for="amt25">25€</label>
+                <input type="radio" name="amount" id="amt50" value="50"><label for="amt50">50€</label>
+                <input type="radio" name="amount" id="amt100" value="100"><label for="amt100">100€</label>
+                <input type="radio" name="amount" id="amtother" value="other"><label for="amtother">Altre import</label>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group"><label>Nom</label><input type="text" placeholder="El teu nom"></div>
+                <div class="form-group"><label>Cognoms</label><input type="text" placeholder="Els teus cognoms"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Email</label><input type="email" placeholder="email@exemple.com"></div>
+                <div class="form-group"><label>Telèfon</label><input type="tel" placeholder="+34 600 000 000"></div>
+            </div>
+            <div class="form-group"><label>DNI/NIF (per al certificat fiscal)</label><input type="text" placeholder="12345678A"></div>
+
+            <div class="form-group">
+                <label><input type="checkbox"> Vull rebre informació de la Fundació</label>
+            </div>
+
+            <button class="btn btn-primary" onclick="showModal('success')" style="width:100%;padding:15px;font-size:16px;"><i class="fas fa-heart"></i> DONAR ARA</button>
+
+            <div style="margin-top:30px;padding:20px;background:var(--bg-alt);border-radius:10px;">
+                <h4 style="color:var(--secondary);margin-bottom:10px;"><i class="fas fa-file-invoice-dollar"></i> Avantatges fiscals</h4>
+                <p style="font-size:14px;margin:0;">Els primers 250€: deducció del 80%. Resta: 40% (45% si recurrent 3+ anys).</p>
+            </div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== VOLUNTARIAT ==================== -->
+<div id="voluntariat" class="page">
+    <div class="page-header"><h1>Voluntariat</h1><p>Comparteix el teu temps, transforma vides</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Fes-te voluntari/a</h2>
+            <p>Ser voluntari/a significa compartir temps, coneixements i experiència, acompanyant a les persones en el seu dia a dia.</p>
+
+            <h3>Què oferim</h3>
+            <ul>
+                <li>Formació inicial i continuada</li>
+                <li>Acompanyament i seguiment</li>
+                <li>Integració en els equips</li>
+                <li>Un entorn enriquidor a nivell humà</li>
+            </ul>
+
+            <h3 style="margin-top:30px;">Formulari d'inscripció</h3>
+            <div class="form-row">
+                <div class="form-group"><label>Nom i cognoms</label><input type="text" placeholder="El teu nom complet"></div>
+                <div class="form-group"><label>Email</label><input type="email" placeholder="email@exemple.com"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Telèfon</label><input type="tel" placeholder="+34 600 000 000"></div>
+                <div class="form-group"><label>Disponibilitat</label>
+                    <select><option>Matins</option><option>Tardes</option><option>Caps de setmana</option><option>Flexible</option></select>
+                </div>
+            </div>
+            <div class="form-group"><label>Per què vols ser voluntari/a?</label><textarea rows="4" placeholder="Explica'ns la teva motivació..."></textarea></div>
+
+            <button class="btn btn-primary" onclick="showModal('success')" style="width:100%;"><i class="fas fa-hands-helping"></i> ENVIAR SOL·LICITUD</button>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== MECENATGE ==================== -->
+<div id="mecenatge" class="page">
+    <div class="page-header"><h1>Mecenatge</h1><p>Impuls social amb impacte real</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Converteix-te en mecenes</h2>
+            <p>El mecenatge permet donar suport actiu als projectes socials de la Fundació de manera continuada.</p>
+            <h3>Formes de mecenatge</h3>
+            <ul>
+                <li>Aportacions econòmiques</li>
+                <li>Donacions en espècie</li>
+                <li>Col·laboracions puntuals o continuades</li>
+            </ul>
+            <h3>Beneficis</h3>
+            <ul>
+                <li>Participar en projectes amb alt impacte social</li>
+                <li>Reforçar el compromís amb la responsabilitat social</li>
+                <li>Avantatges fiscals segons normativa vigent</li>
+            </ul>
+            <div style="margin-top:30px;"><a class="btn btn-primary" onclick="showPage('contacte')">Contactar per a mecenatge</a></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== EMPRESES I RSC ==================== -->
+<div id="empreses" class="page">
+    <div class="page-header"><h1>Empreses i RSC</h1><p>Motor de canvi i transformació social</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Col·laboració empresarial</h2>
+            <p>Oferim a les empreses la possibilitat de col·laborar en projectes socials dins del marc de la RSC.</p>
+            <h3>Formes de col·laboració</h3>
+            <ul>
+                <li>Donacions econòmiques o en espècie</li>
+                <li>Projectes de mecenatge</li>
+                <li>Voluntariat corporatiu</li>
+                <li>Accions de sensibilització</li>
+                <li>Programes d'inclusió laboral</li>
+            </ul>
+            <h3>Beneficis per a l'empresa</h3>
+            <ul>
+                <li>Reforçar el compromís social</li>
+                <li>Millorar l'impacte positiu a la comunitat</li>
+                <li>Avantatges fiscals</li>
+            </ul>
+
+            <h3 style="margin-top:30px;">Contacte empreses</h3>
+            <div class="form-row">
+                <div class="form-group"><label>Nom de l'empresa</label><input type="text" placeholder="Nom de l'empresa"></div>
+                <div class="form-group"><label>Persona de contacte</label><input type="text" placeholder="Nom i càrrec"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Email</label><input type="email" placeholder="email@empresa.com"></div>
+                <div class="form-group"><label>Telèfon</label><input type="tel" placeholder="+34 900 000 000"></div>
+            </div>
+            <div class="form-group"><label>Tipus de col·laboració d'interès</label>
+                <select><option>Donació econòmica</option><option>Voluntariat corporatiu</option><option>Inclusió laboral</option><option>Mecenatge</option><option>Altres</option></select>
+            </div>
+            <button class="btn btn-primary" onclick="showModal('success')" style="width:100%;"><i class="fas fa-building"></i> ENVIAR CONSULTA</button>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== CELEBRACIONS SOLIDARIES ==================== -->
+<div id="celebracions" class="page">
+    <div class="page-header"><h1>Celebracions Solidàries</h1><p>Un gest amb impacte</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Celebra de forma solidària</h2>
+            <p>Converteix noces, aniversaris, comunions o altres esdeveniments en una oportunitat per ajudar.</p>
+            <h3>Com funciona</h3>
+            <ol style="margin-left:20px;color:var(--text-light);">
+                <li style="margin-bottom:10px;">Contacta amb nosaltres</li>
+                <li style="margin-bottom:10px;">T'ajudem a organitzar la celebració solidària</li>
+                <li style="margin-bottom:10px;">Els convidats fan un donatiu en lloc d'un regal</li>
+                <li>La recaptació es destina íntegrament a la Fundació</li>
+            </ol>
+            <h3>Què ofereix la celebració solidària</h3>
+            <ul>
+                <li>Donar sentit solidari a un dia especial</li>
+                <li>Implicar el teu entorn en una causa social</li>
+                <li>Contribuir a projectes amb impacte real</li>
+            </ul>
+            <div style="margin-top:30px;"><a class="btn btn-primary" onclick="showPage('contacte')">Organitzar una celebració</a></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== LLEGATS ==================== -->
+<div id="llegats" class="page">
+    <div class="page-header"><h1>Llegats Solidaris</h1><p>Un compromís que perdura</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="card-box">
+            <h2>Deixa un llegat solidari</h2>
+            <p>Incloure la Fundació al teu testament és una forma de deixar un llegat i contribuir més enllà del present.</p>
+            <h3>Què és un llegat</h3>
+            <ul>
+                <li>Una quantitat econòmica</li>
+                <li>Béns materials o patrimonials</li>
+                <li>Part de l'herència</li>
+            </ul>
+            <h3>Impacte del llegat</h3>
+            <ul>
+                <li>Garantir la continuïtat dels projectes socials</li>
+                <li>Assegurar la sostenibilitat dels serveis</li>
+                <li>Contribuir a una societat més justa</li>
+            </ul>
+            <p style="margin-top:20px;">Oferim assessorament personalitzat amb total confidencialitat.</p>
+            <div style="margin-top:30px;"><a class="btn btn-primary" onclick="showPage('contacte')">Sol·licitar informació confidencial</a></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== NOTICIES ==================== -->
+<div id="noticies" class="page">
+    <div class="page-header"><h1>Notícies</h1><p>Actualitat de la Fundació Ave Maria</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div class="news-grid">
+            <div class="news-card"><div class="news-image"><i class="fas fa-newspaper"></i></div><div class="news-content"><span class="news-date"><i class="far fa-calendar"></i> 15 Gener 2026</span><h3>Nou projecte d'innovació social amb la UPC</h3><p>Comencem una col·laboració amb la Universitat Politècnica per desenvolupar noves eines tecnològiques al servei de l'autonomia.</p></div></div>
+            <div class="news-card"><div class="news-image"><i class="fas fa-newspaper"></i></div><div class="news-content"><span class="news-date"><i class="far fa-calendar"></i> 10 Gener 2026</span><h3>Lliurament del Premi Fundació Ave Maria 2025</h3><p>Aquest any el premi ha reconegut la trajectòria d'una entitat pel seu compromís amb la inclusió.</p></div></div>
+            <div class="news-card"><div class="news-image"><i class="fas fa-newspaper"></i></div><div class="news-content"><span class="news-date"><i class="far fa-calendar"></i> 05 Gener 2026</span><h3>Nou programa de formació per a famílies</h3><p>Obrim inscripcions per al nou cicle formatiu destinat a famílies i cuidadors.</p></div></div>
+            <div class="news-card"><div class="news-image"><i class="fas fa-newspaper"></i></div><div class="news-content"><span class="news-date"><i class="far fa-calendar"></i> 20 Desembre 2025</span><h3>Festa de Nadal al Campus Residencial</h3><p>Una jornada d'alegria i celebració amb totes les persones ateses i les seves famílies.</p></div></div>
+            <div class="news-card"><div class="news-image"><i class="fas fa-newspaper"></i></div><div class="news-content"><span class="news-date"><i class="far fa-calendar"></i> 15 Desembre 2025</span><h3>Nova col·laboració amb empreses locals</h3><p>Signem acords amb tres empreses de Sitges per a programes d'inclusió laboral.</p></div></div>
+            <div class="news-card"><div class="news-image"><i class="fas fa-newspaper"></i></div><div class="news-content"><span class="news-date"><i class="far fa-calendar"></i> 01 Desembre 2025</span><h3>Dia Internacional de les Persones amb Discapacitat</h3><p>Activitats i esdeveniments per commemorar aquesta data tan important.</p></div></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== BOTIGA ==================== -->
+<div id="botiga" class="page">
+    <div class="page-header"><h1>Botiga Solidària</h1><p>Compra amb propòsit</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <p style="text-align:center;margin-bottom:40px;font-size:18px;color:var(--text-light);">100% dels beneficis es destinen als projectes de la Fundació</p>
+        <div class="services-grid">
+            <div class="service-card" onclick="showModal('product')"><div class="service-image" style="background:linear-gradient(135deg,#E8D5B7,var(--primary));"><i class="fas fa-tshirt"></i></div><div class="service-content"><h3>Samarreta solidària</h3><p>Samarreta 100% cotó orgànic amb el logo de la Fundació.</p><strong style="color:var(--primary);font-size:20px;">15€</strong></div></div>
+            <div class="service-card" onclick="showModal('product')"><div class="service-image" style="background:linear-gradient(135deg,#B8D4E3,var(--secondary));"><i class="fas fa-mug-hot"></i></div><div class="service-content"><h3>Tassa solidària</h3><p>Tassa de ceràmica amb disseny exclusiu.</p><strong style="color:var(--primary);font-size:20px;">10€</strong></div></div>
+            <div class="service-card" onclick="showModal('product')"><div class="service-image" style="background:linear-gradient(135deg,#C8E6C9,var(--accent));"><i class="fas fa-shopping-bag"></i></div><div class="service-content"><h3>Bossa de tela</h3><p>Bossa reutilitzable amb el logo de la Fundació.</p><strong style="color:var(--primary);font-size:20px;">8€</strong></div></div>
+            <div class="service-card" onclick="showModal('product')"><div class="service-image" style="background:linear-gradient(135deg,#FFE0B2,#FF9800);"><i class="fas fa-book"></i></div><div class="service-content"><h3>Llibreta solidària</h3><p>Llibreta de paper reciclat amb enquadernació artesanal.</p><strong style="color:var(--primary);font-size:20px;">12€</strong></div></div>
+            <div class="service-card" onclick="showModal('product')"><div class="service-image" style="background:linear-gradient(135deg,#E1BEE7,#9C27B0);"><i class="fas fa-palette"></i></div><div class="service-content"><h3>Làmina artística</h3><p>Reproducció d'obres del fons d'art de la Fundació.</p><strong style="color:var(--primary);font-size:20px;">25€</strong></div></div>
+            <div class="service-card" onclick="showModal('product')"><div class="service-image" style="background:linear-gradient(135deg,#FFCCBC,#FF5722);"><i class="fas fa-gift"></i></div><div class="service-content"><h3>Pack regal solidari</h3><p>Selecció de productes solidaris en caixa de regal.</p><strong style="color:var(--primary);font-size:20px;">35€</strong></div></div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== CONTACTE ==================== -->
+<div id="contacte" class="page">
+    <div class="page-header"><h1>Contacte</h1><p>Estem a la teva disposició</p></div>
+    <div class="page-content"><div class="container">
+        <a class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Tornar</a>
+        <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:40px;">
+            <div>
+                <h2>Dades de contacte</h2>
+                <div style="margin:30px 0;">
+                    <p style="margin-bottom:20px;"><i class="fas fa-map-marker-alt" style="color:var(--primary);width:25px;"></i> <strong>Adreça:</strong><br>Carrer Example, 123<br>08870 Sitges, Barcelona</p>
+                    <p style="margin-bottom:20px;"><i class="fas fa-phone" style="color:var(--primary);width:25px;"></i> <strong>Telèfon:</strong><br>+34 938 XXX XXX</p>
+                    <p style="margin-bottom:20px;"><i class="fas fa-envelope" style="color:var(--primary);width:25px;"></i> <strong>Email:</strong><br>info@avemariafundacio.org</p>
+                    <p><i class="fas fa-clock" style="color:var(--primary);width:25px;"></i> <strong>Horari:</strong><br>Dilluns a Divendres: 9h - 18h</p>
+                </div>
+                <h3>Xarxes socials</h3>
+                <div class="footer-social" style="margin-top:15px;">
+                    <a href="#" style="background:var(--secondary);"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" style="background:var(--secondary);"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="background:var(--secondary);"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="background:var(--secondary);"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" style="background:var(--secondary);"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="card-box">
+                <h2>Envia'ns un missatge</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>Nom</label><input type="text" placeholder="El teu nom"></div>
+                    <div class="form-group"><label>Cognoms</label><input type="text" placeholder="Els teus cognoms"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Email</label><input type="email" placeholder="email@exemple.com"></div>
+                    <div class="form-group"><label>Telèfon</label><input type="tel" placeholder="+34 600 000 000"></div>
+                </div>
+                <div class="form-group"><label>Assumpte</label>
+                    <select>
+                        <option>Informació sobre serveis</option>
+                        <option>Col·laborar / Donar</option>
+                        <option>Voluntariat</option>
+                        <option>Empreses</option>
+                        <option>Altres consultes</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Missatge</label><textarea rows="5" placeholder="Escriu el teu missatge..."></textarea></div>
+                <div class="form-group"><label><input type="checkbox"> Accepto la política de privacitat</label></div>
+                <button class="btn btn-primary" onclick="showModal('success')" style="width:100%;"><i class="fas fa-paper-plane"></i> ENVIAR MISSATGE</button>
+            </div>
+        </div>
+        <div style="margin-top:50px;background:#e2e8f0;height:400px;border-radius:15px;display:flex;align-items:center;justify-content:center;">
+            <p style="color:var(--text-light);"><i class="fas fa-map-marked-alt" style="font-size:50px;display:block;margin-bottom:15px;"></i>Aquí aniria el mapa de Google Maps</p>
+        </div>
+    </div></div>
+</div>
+
+<!-- FOOTER (visible en todas las páginas internas) -->
+<footer id="main-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="logo" onclick="showPage('home')" style="cursor:pointer;">
+                    <div class="logo-icon"><i class="fas fa-hands-holding-heart"></i></div>
+                    <div class="logo-text" style="color:white;">Fundació Ave Maria<span style="color:rgba(255,255,255,0.7);">de Sitges</span></div>
+                </div>
+                <p>Entitat sense ànim de lucre dedicada a l'atenció integral i la inclusió social de persones amb diversitat funcional.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Fundació</h4>
+                <ul>
+                    <li><a onclick="showPage('quisom')">Qui som</a></li>
+                    <li><a onclick="showPage('missio')">Missió i visió</a></li>
+                    <li><a onclick="showPage('valors')">Valors</a></li>
+                    <li><a onclick="showPage('qualitat')">Qualitat</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Serveis</h4>
+                <ul>
+                    <li><a onclick="showPage('campus')">Campus residencial</a></li>
+                    <li><a onclick="showPage('llars')">Llars amb suport</a></li>
+                    <li><a onclick="showPage('laboral')">Inclusió laboral</a></li>
+                    <li><a onclick="showPage('formacio')">Formació</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Col·labora</h4>
+                <ul>
+                    <li><a onclick="showPage('donatiu')">Donatiu</a></li>
+                    <li><a onclick="showPage('voluntariat')">Voluntariat</a></li>
+                    <li><a onclick="showPage('empreses')">Empreses i RSC</a></li>
+                    <li><a onclick="showPage('llegats')">Llegats</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacte</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Sitges, Barcelona</li>
+                    <li><i class="fas fa-phone"></i> +34 938 XXX XXX</li>
+                    <li><i class="fas fa-envelope"></i> info@avemariafundacio.org</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-newsletter">
+            <h4><i class="fas fa-envelope"></i> Subscriu-te a la newsletter</h4>
+            <p style="opacity:0.8;margin-bottom:15px;font-size:14px;">Rep novetats i informació sobre els nostres projectes</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault();showModal('success');">
+                <input type="email" placeholder="El teu email" required>
+                <button type="submit" class="btn btn-primary">Subscriure'm</button>
+            </form>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Fundació Ave Maria de Sitges. Entitat sense ànim de lucre reconeguda per la Generalitat de Catalunya.</p>
+            <p style="margin-top:10px;"><a href="#">Avís legal</a> | <a href="#">Política de privacitat</a> | <a href="#">Política de cookies</a></p>
+        </div>
+    </div>
+</footer>
+
+<!-- FLOATING DONATE BUTTON -->
+<div class="floating-donate">
+    <a class="btn btn-primary" onclick="showPage('donatiu')"><i class="fas fa-heart"></i> Donatiu</a>
+</div>
+
+<!-- MODAL SUCCESS -->
+<div id="modal-success" class="modal">
+    <div class="modal-content" style="text-align:center;">
+        <span class="modal-close" onclick="closeModal('success')">&times;</span>
+        <i class="fas fa-check-circle" style="font-size:80px;color:var(--accent);margin-bottom:20px;"></i>
+        <h2>Gràcies!</h2>
+        <p style="margin:20px 0;color:var(--text-light);">La teva sol·licitud s'ha enviat correctament. Ens posarem en contacte amb tu el més aviat possible.</p>
+        <button class="btn btn-primary" onclick="closeModal('success')">D'acord</button>
+    </div>
+</div>
+
+<!-- MODAL PRODUCT -->
+<div id="modal-product" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('product')">&times;</span>
+        <h2>Afegir al carret</h2>
+        <p style="margin:20px 0;color:var(--text-light);">Aquest producte s'afegirà al teu carret de compra.</p>
+        <div class="form-group"><label>Quantitat</label>
+            <select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        </div>
+        <button class="btn btn-primary" onclick="closeModal('product');showModal('success');" style="width:100%;"><i class="fas fa-shopping-cart"></i> Afegir al carret</button>
+    </div>
+</div>
+
+<script>
+function showPage(pageId) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    // Show selected page
+    document.getElementById(pageId).classList.add('active');
+    // Scroll to top
+    window.scrollTo(0, 0);
+    // Show/hide footer based on page
+    document.getElementById('main-footer').style.display = pageId === 'home' ? 'none' : 'block';
+}
+
+function showModal(type) {
+    document.getElementById('modal-' + type).classList.add('active');
+}
+
+function closeModal(type) {
+    document.getElementById('modal-' + type).classList.remove('active');
+}
+
+// Close modal when clicking outside
+document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', function(e) {
+        if (e.target === this) {
+            this.classList.remove('active');
+        }
+    });
+});
+
+// Initialize - hide footer on home
+document.getElementById('main-footer').style.display = 'none';
+</script>
+
+</body>
+</html>
